@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin: 0;
+    height: 500px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #ffe6f2, #fff8fb);
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+.card {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    animation: float 4s ease-in-out infinite;
+    max-width: 350px;
+    z-index: 100;
+    border: 1px solid #ffdae9;
+}
+
+h1 { color: #ff4d88; margin-bottom: 12px; font-size: 24px; }
+p { color: #555; font-size: 16px; line-height: 1.6; }
+.signature { margin-top: 20px; color: #ff6fa5; font-weight: bold; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Updated Garden Container for full footer coverage */
+#garden {
+    position: absolute;
+    bottom: -10px; /* Slight offset to tuck stems under the edge */
+    left: 0;
+    width: 100%;
+    height: 120px;
+    z-index: 10;
+    pointer-events: none; /* Allows clicking through flowers if needed */
+}
+
+.tulip { 
+    position: absolute; 
+    width: 20px; 
+    height: 80px; 
+    animation: sway 3s ease-in-out infinite; 
+    transform-origin: bottom center;
+}
+
+.stem { position: absolute; bottom: 0; left: 10px; width: 3px; height: 50px; background: #3aa655; }
+.leaf { position: absolute; bottom: 15px; width: 15px; height: 10px; background: #2d8a44; border-radius: 20px 0; transform: rotate(-30deg); }
+.leaf.right { left: 5px; transform: rotate(30deg); }
+
+.flower { 
+    position: absolute; 
+    bottom: 45px; 
+    width: 18px; 
+    height: 22px; 
+    border-radius: 50% 50% 40% 40%; 
+}
+.flower::before, .flower::after { 
+    content: ""; 
+    position: absolute; 
+    width: 18px; 
+    height: 22px; 
+    border-radius: 50%; 
+    opacity: 0.9;
+}
+.flower::before { left: -7px; background: inherit; filter: brightness(1.1); }
+.flower::after { right: -7px; background: inherit; filter: brightness(0.9); }
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-2deg) translateY(0); }
+    50% { transform: rotate(4deg) translateY(-2px); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1> 3000 Tulips for you 🌷</h1>
+    <p>
+        Dear Promee,<br><br>
+        May your days always bloom like tulips in spring,
+        filled with laughter, warmth, and beautiful memories.<br>
+        Thank you for being such a wonderful friend to me Promee Beyadop 💕
+        <br> <br> You are the real flower btw 😉
+    </p>
+    <div class="signature">— With love Tanin </div>
+</div>
+
+<div id="garden"></div>
+
+<script>
+    const garden = document.getElementById('garden');
+    const tulipCount = 120; // Increased count to fill the entire border line
+    
+    // Array of tulip colors for variety
+    const colors = ['#ff4d88', '#ff6fa5', '#ff85b5', '#ffb3d1', '#fb8bb1'];
+
+    for (let i = 0; i < tulipCount; i++) {
+        const tulip = document.createElement('div');
+        tulip.className = 'tulip';
+        
+        // Distribute across the 100% width
+        const xPos = (i / tulipCount) * 100 + (Math.random() * 2 - 1); 
+        const delay = Math.random() * -5; // Negative delay so they start mid-animation
+        const scale = 0.6 + Math.random() * 0.5;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        
+        tulip.style.left = xPos + '%';
+        tulip.style.animationDelay = delay + 's';
+        tulip.style.transform = `scale(${scale})`;
+        tulip.style.bottom = Math.random() * 15 + 'px'; // Varied depth on the line
+        tulip.style.zIndex = Math.floor(Math.random() * 20); // Random layering
+        
+        tulip.innerHTML = `
+            <div class="stem"></div>
+            <div class="leaf"></div>
+            <div class="leaf right"></div>
+            <div class="flower" style="background: ${color}"></div>
+        `;
+        garden.appendChild(tulip);
+    }
+</script>
+
+</body>
+</html>
